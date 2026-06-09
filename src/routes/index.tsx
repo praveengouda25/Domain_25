@@ -231,7 +231,7 @@ function Hero() {
           <div className="absolute w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] lg:w-[420px] lg:h-[420px] rounded-full"
                style={{ background: "radial-gradient(circle, rgba(214,184,122,0.28) 0%, rgba(250,250,248,0) 70%)" }} />
           <div className="relative w-[230px] h-[230px] sm:w-[300px] sm:h-[300px] lg:w-[360px] lg:h-[360px]">
-            <AshokaChakra size={undefined as unknown as number} />
+            <AshokaChakra />
           </div>
         </div>
       </div>
