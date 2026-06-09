@@ -131,7 +131,7 @@ function Nav() {
 function AshokaChakra() {
   const spokes = Array.from({ length: 24 });
   return (
-    <svg viewBox="0 0 200 200" width={size} height={size} className="chakra-spin" aria-hidden>
+    <svg viewBox="0 0 200 200" width="100%" height="100%" className="chakra-spin" aria-hidden>
       <defs>
         <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#E6CC8F" />
