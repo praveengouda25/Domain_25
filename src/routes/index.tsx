@@ -128,7 +128,7 @@ function Nav() {
 }
 
 /* ---------- Ashoka Chakra — refined gold luxury, 24 detailed spokes ---------- */
-function AshokaChakra({ size = 320 }: { size?: number }) {
+function AshokaChakra() {
   const spokes = Array.from({ length: 24 });
   return (
     <svg viewBox="0 0 200 200" width={size} height={size} className="chakra-spin" aria-hidden>
