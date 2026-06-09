@@ -19,26 +19,16 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-/* ---------- Configuration ----------
-   Replace the EmailJS placeholders below with your real IDs from
-   https://dashboard.emailjs.com/
-   - EMAILJS_PUBLIC_KEY:  Account → API Keys → Public Key
-   - EMAILJS_SERVICE_ID:  Email Services → service id
-   - EMAILJS_TEMPLATE_ID: Email Templates → template id
-   Template variables used: name, phone, email, location, message,
-                            submitted_date, submitted_time, to_email, subject
------------------------------------ */
-const EMAILJS_PUBLIC_KEY  = "REPLACE_PUBLIC_KEY";
-const EMAILJS_SERVICE_ID  = "REPLACE_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = "REPLACE_TEMPLATE_ID";
-
+/* Join Us form posts directly to FormSubmit (no backend, no keys).
+   First submission triggers a one-time activation email from FormSubmit
+   to the inbox below — click the confirm link once and the endpoint
+   is live forever. */
 const NOTIFY_EMAIL  = "praveengoudru25@gmail.com";
+const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${NOTIFY_EMAIL}`;
+
 const PUBLIC_EMAIL  = "vistarxsolutions@gmail.com";
 const PHONE         = "+91 73490 14661";
 const PHONE_TEL     = "+917349014661";
-
-// SheetDB endpoint — replace with your real https://sheetdb.io/api/v1/XXXX
-const SHEETDB_URL = "https://sheetdb.io/api/v1/REPLACE_ME";
 
 const LOGO = logoAsset.url;
 
@@ -65,12 +55,11 @@ function Home() {
 
 /* ---------- Animated luxury background ---------- */
 function AnimatedBackground() {
-  // Stable particles
-  const particles = Array.from({ length: 14 }).map((_, i) => ({
+  const particles = Array.from({ length: 18 }).map((_, i) => ({
     left: `${(i * 7.3) % 100}%`,
     top: `${(i * 11.7) % 100}%`,
     delay: `${(i * 0.7) % 9}s`,
-    duration: `${8 + (i % 5)}s`,
+    duration: `${9 + (i % 6)}s`,
     size: 3 + (i % 4),
   }));
   return (
@@ -100,9 +89,9 @@ function Nav() {
   ];
   return (
     <header className="sticky top-0 z-50 glass border-b border-[color:var(--border)]">
-      <div className="container mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-3">
-          <img src={LOGO} alt="VISTARX Solutions Pvt. Ltd." className="h-9 sm:h-10 w-auto" />
+      <div className="container mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-2.5">
+          <img src={LOGO} alt="VISTARX Solutions Pvt. Ltd." className="h-8 sm:h-10 w-auto" />
           <div className="leading-tight hidden sm:block">
             <div className="font-semibold text-foreground text-[13px] tracking-wide">VISTARX SOLUTIONS</div>
             <div className="text-[9px] text-[color:var(--gold)] tracking-[0.25em] font-semibold uppercase">Voice of People</div>
@@ -122,7 +111,7 @@ function Nav() {
       </div>
       {open && (
         <div className="lg:hidden border-t border-[color:var(--border)] bg-white/95 backdrop-blur-xl animate-fade-up">
-          <div className="container mx-auto px-4 py-4 flex flex-col gap-1">
+          <div className="container mx-auto px-4 py-3 flex flex-col gap-1">
             {links.map(l => (
               <a key={l.href} href={l.href} onClick={() => setOpen(false)}
                  className="text-base font-medium py-3 px-2 rounded-lg hover:bg-[color:var(--secondary)] transition">{l.label}</a>
@@ -138,26 +127,38 @@ function Nav() {
   );
 }
 
-/* ---------- Ashoka Chakra — minimal gold luxury ---------- */
+/* ---------- Ashoka Chakra — refined gold luxury, 24 detailed spokes ---------- */
 function AshokaChakra({ size = 320 }: { size?: number }) {
   const spokes = Array.from({ length: 24 });
   return (
-    <svg viewBox="0 0 200 200" width={size} height={size} className="chakra-spin">
+    <svg viewBox="0 0 200 200" width={size} height={size} className="chakra-spin" aria-hidden>
       <defs>
         <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D6B87A" />
+          <stop offset="0%" stopColor="#E6CC8F" />
           <stop offset="50%" stopColor="#C8A96B" />
-          <stop offset="100%" stopColor="#A88A4E" />
+          <stop offset="100%" stopColor="#9F8048" />
         </linearGradient>
       </defs>
-      <circle cx="100" cy="100" r="92" fill="none" stroke="url(#goldGrad)" strokeWidth="2.5" />
-      <circle cx="100" cy="100" r="10" fill="url(#goldGrad)" />
+
+      {/* Outer rings */}
+      <circle cx="100" cy="100" r="94" fill="none" stroke="url(#goldGrad)" strokeWidth="1.2" opacity="0.55" />
+      <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldGrad)" strokeWidth="2.4" />
+      <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" strokeWidth="0.8" opacity="0.55" />
+
+      {/* Inner hub */}
+      <circle cx="100" cy="100" r="14" fill="none" stroke="url(#goldGrad)" strokeWidth="1.6" />
+      <circle cx="100" cy="100" r="6"  fill="url(#goldGrad)" />
+
+      {/* 24 spokes with tapered tips */}
       {spokes.map((_, i) => {
         const angle = (i * 360) / 24;
         return (
           <g key={i} transform={`rotate(${angle} 100 100)`}>
-            <line x1="100" y1="100" x2="100" y2="14" stroke="url(#goldGrad)" strokeWidth="1.6" strokeLinecap="round" />
-            <circle cx="100" cy="18" r="2.2" fill="url(#goldGrad)" />
+            <line x1="100" y1="86" x2="100" y2="16" stroke="url(#goldGrad)" strokeWidth="1.4" strokeLinecap="round" />
+            {/* outer arrow head */}
+            <polygon points="100,12 97.4,20 102.6,20" fill="url(#goldGrad)" />
+            {/* small bead near hub */}
+            <circle cx="100" cy="82" r="1.4" fill="url(#goldGrad)" />
           </g>
         );
       })}
@@ -165,23 +166,51 @@ function AshokaChakra({ size = 320 }: { size?: number }) {
   );
 }
 
+/* ---------- Typewriter ---------- */
+function Typewriter({ words, className = "" }: { words: string[]; className?: string }) {
+  const [i, setI] = useState(0);
+  const [text, setText] = useState("");
+  const [phase, setPhase] = useState<"typing" | "hold" | "deleting">("typing");
+
+  useEffect(() => {
+    const word = words[i];
+    let t: ReturnType<typeof setTimeout>;
+    if (phase === "typing") {
+      if (text.length < word.length) t = setTimeout(() => setText(word.slice(0, text.length + 1)), 90);
+      else t = setTimeout(() => setPhase("hold"), 1400);
+    } else if (phase === "hold") {
+      t = setTimeout(() => setPhase("deleting"), 900);
+    } else {
+      if (text.length > 0) t = setTimeout(() => setText(word.slice(0, text.length - 1)), 45);
+      else { setPhase("typing"); setI((i + 1) % words.length); }
+    }
+    return () => clearTimeout(t);
+  }, [text, phase, i, words]);
+
+  return (
+    <span className={className}>
+      <span className="gold-shimmer">{text}</span>
+      <span className="inline-block w-[3px] h-[0.9em] align-middle ml-1 bg-[color:var(--gold)] animate-[blink_1s_steps(2)_infinite]" />
+    </span>
+  );
+}
+
 /* ---------- Hero ---------- */
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-28 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
         <div className="animate-fade-up text-center lg:text-left">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-[11px] font-semibold text-foreground/80 uppercase tracking-[0.2em]">
             <Sparkles size={12} className="text-[color:var(--gold)]" /> Voice of People
           </span>
-          <h1 className="mt-6 text-[2.25rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-foreground tracking-tight">
-            Strategy.<br />Influence.<br />
-            <span className="gold-shimmer">Lasting Impact.</span>
+          <h1 className="mt-5 text-[2rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-foreground tracking-tight min-h-[3.6em] sm:min-h-[1.2em]">
+            <Typewriter words={["Strategy.", "Influence.", "Lasting Impact."]} />
           </h1>
-          <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
             VISTARX Solutions Pvt. Ltd. is a premium consulting partner to political leaders, enterprises and communities — pairing rigorous research with elegant execution.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 justify-center lg:justify-start">
+          <div className="mt-7 flex flex-col sm:flex-row flex-wrap gap-3 justify-center lg:justify-start">
             <a href="#join" className="tap inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-foreground text-[color:var(--primary-foreground)] font-medium hover:bg-[color:var(--charcoal)] transition shadow-[var(--shadow-luxury)]">
               <Users size={18} /> Join the Community
             </a>
@@ -189,7 +218,7 @@ function Hero() {
               Speak to our team
             </a>
           </div>
-          <div className="mt-12 grid grid-cols-3 gap-6 max-w-md mx-auto lg:mx-0">
+          <div className="mt-10 grid grid-cols-3 gap-4 sm:gap-6 max-w-md mx-auto lg:mx-0">
             {[["10K+", "Community"], ["50+", "Campaigns"], ["12", "States"]].map(([n, l]) => (
               <div key={l} className="text-center lg:text-left">
                 <div className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">{n}</div>
@@ -199,10 +228,10 @@ function Hero() {
           </div>
         </div>
         <div className="flex justify-center items-center relative animate-fade-up">
-          <div className="absolute w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] lg:w-[420px] lg:h-[420px] rounded-full"
-               style={{ background: "radial-gradient(circle, rgba(214,184,122,0.25) 0%, rgba(250,250,248,0) 70%)" }} />
-          <div className="relative">
-            <AshokaChakra size={typeof window !== "undefined" && window.innerWidth < 640 ? 240 : 340} />
+          <div className="absolute w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] lg:w-[420px] lg:h-[420px] rounded-full"
+               style={{ background: "radial-gradient(circle, rgba(214,184,122,0.28) 0%, rgba(250,250,248,0) 70%)" }} />
+          <div className="relative w-[230px] h-[230px] sm:w-[300px] sm:h-[300px] lg:w-[360px] lg:h-[360px]">
+            <AshokaChakra size={undefined as unknown as number} />
           </div>
         </div>
       </div>
@@ -213,18 +242,18 @@ function Hero() {
 /* ---------- About ---------- */
 function About() {
   return (
-    <section id="about" className="py-20 sm:py-28 relative">
-      <div className="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <section id="about" className="py-14 sm:py-20 relative">
+      <div className="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div>
           <Eyebrow>Who We Are</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">A trusted partner for India's leaders.</h2>
-          <p className="mt-6 text-muted-foreground leading-relaxed">
+          <p className="mt-5 text-muted-foreground leading-relaxed">
             VISTARX Solutions Pvt. Ltd. delivers strategic consulting, marketing and community engagement for political leaders, businesses, institutions and social organizations — combining research, technology and refined craft.
           </p>
           <p className="mt-4 text-muted-foreground leading-relaxed">
             Our work spans campaign strategy, business growth, digital transformation, public relations and community development — built on integrity and a relentless standard of quality.
           </p>
-          <ul className="mt-8 space-y-3">
+          <ul className="mt-6 space-y-3">
             {["Independent, non-partisan strategic counsel", "Data-first decision making", "Ethical, transparent, accountable"].map(t => (
               <li key={t} className="flex gap-3 items-start text-sm text-foreground/80">
                 <CheckCircle2 className="text-[color:var(--gold)] mt-0.5 shrink-0" size={18} /> {t}
@@ -241,7 +270,7 @@ function About() {
           ].map(({ icon: Icon, t, d }) => (
             <div key={t} className="p-5 sm:p-6 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur hover:shadow-[var(--shadow-luxury)] hover:-translate-y-1 transition-all duration-500">
               <Icon className="text-[color:var(--gold)]" size={26} strokeWidth={1.6} />
-              <h3 className="mt-4 font-semibold text-foreground">{t}</h3>
+              <h3 className="mt-3 font-semibold text-foreground">{t}</h3>
               <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{d}</p>
             </div>
           ))}
@@ -259,7 +288,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* ---------- Services ---------- */
+/* ---------- Services (light luxury) ---------- */
 function Services() {
   const items = [
     { icon: Vote,          t: "Political Campaign Management",  d: "End-to-end management — voter engagement, constituency outreach, booth-level coordination, volunteer programs and political branding." },
@@ -270,24 +299,21 @@ function Services() {
     { icon: HeartHandshake,t: "Community & Social Impact",       d: "Civic awareness, youth empowerment, education outreach, sustainability and volunteer programs with measurable impact." },
   ];
   return (
-    <section id="services" className="py-20 sm:py-28 relative" style={{ background: "var(--gradient-dark)" }}>
-      <div className="absolute inset-0 opacity-[0.08]" aria-hidden style={{
-        background: "radial-gradient(circle at 20% 20%, #C8A96B 0%, transparent 50%), radial-gradient(circle at 80% 80%, #D6B87A 0%, transparent 50%)"
-      }} />
+    <section id="services" className="py-14 sm:py-20 relative" style={{ background: "linear-gradient(180deg,#F5F4F0 0%, #FAFAF8 100%)" }}>
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>What We Do</Eyebrow>
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight">Premium services, end-to-end.</h2>
-          <p className="mt-4 text-white/70">A complete suite of consulting, marketing and engagement — delivered with discipline.</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Premium services, end-to-end.</h2>
+          <p className="mt-3 text-muted-foreground">A complete suite of consulting, marketing and engagement — delivered with discipline.</p>
         </div>
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="mt-10 sm:mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {items.map(({ icon: Icon, t, d }) => (
-            <div key={t} className="group p-6 sm:p-7 rounded-2xl bg-white/[0.04] backdrop-blur border border-white/10 hover:bg-white/[0.07] hover:border-[color:var(--gold)]/40 hover:-translate-y-1 transition-all duration-500">
-              <div className="w-11 h-11 rounded-xl border border-[color:var(--gold)]/40 flex items-center justify-center text-[color:var(--gold)] group-hover:scale-110 transition">
+            <div key={t} className="group p-6 sm:p-7 rounded-2xl bg-white/80 backdrop-blur border border-[color:var(--border)] hover:border-[color:var(--gold)] hover:shadow-[var(--shadow-luxury)] hover:-translate-y-1 transition-all duration-500">
+              <div className="w-11 h-11 rounded-xl border border-[color:var(--gold)]/50 flex items-center justify-center text-[color:var(--gold)] group-hover:scale-110 transition">
                 <Icon size={20} strokeWidth={1.6} />
               </div>
-              <h3 className="mt-5 font-semibold text-white text-lg">{t}</h3>
-              <p className="mt-2 text-sm text-white/65 leading-relaxed">{d}</p>
+              <h3 className="mt-4 font-semibold text-foreground text-lg">{t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{d}</p>
             </div>
           ))}
         </div>
@@ -296,26 +322,27 @@ function Services() {
   );
 }
 
-/* ---------- Vision & Mission ---------- */
+/* ---------- Vision & Mission (light) ---------- */
 function VisionMission() {
   return (
-    <section id="vision" className="py-20 sm:py-28">
+    <section id="vision" className="py-14 sm:py-20">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>Purpose</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Vision & Mission</h2>
         </div>
-        <div className="mt-14 grid md:grid-cols-2 gap-5 max-w-5xl mx-auto">
-          <div className="p-8 sm:p-10 rounded-3xl text-white shadow-[var(--shadow-luxury)] relative overflow-hidden" style={{ background: "var(--gradient-dark)" }}>
-            <Target size={32} className="text-[color:var(--gold)]" strokeWidth={1.6} />
-            <h3 className="mt-5 text-2xl font-semibold">Our Vision</h3>
-            <p className="mt-3 text-white/80 leading-relaxed">
+        <div className="mt-10 sm:mt-12 grid md:grid-cols-2 gap-4 sm:gap-5 max-w-5xl mx-auto">
+          <div className="p-7 sm:p-9 rounded-3xl bg-white/80 backdrop-blur border border-[color:var(--gold)]/40 shadow-[var(--shadow-luxury)] relative overflow-hidden">
+            <div aria-hidden className="absolute -top-16 -right-16 w-48 h-48 rounded-full" style={{ background: "radial-gradient(circle, rgba(214,184,122,0.35) 0%, transparent 70%)" }} />
+            <Target size={30} className="text-[color:var(--gold)]" strokeWidth={1.6} />
+            <h3 className="mt-4 text-2xl font-semibold text-foreground">Our Vision</h3>
+            <p className="mt-3 text-muted-foreground leading-relaxed">
               To become India's most trusted consulting, marketing and community engagement organization — empowering leaders, businesses and citizens through innovation, strategy and meaningful impact.
             </p>
           </div>
-          <div className="p-8 sm:p-10 rounded-3xl bg-white/70 backdrop-blur border border-[color:var(--border)] shadow-[var(--shadow-luxury)]">
-            <ShieldCheck size={32} className="text-[color:var(--gold)]" strokeWidth={1.6} />
-            <h3 className="mt-5 text-2xl font-semibold text-foreground">Our Mission</h3>
+          <div className="p-7 sm:p-9 rounded-3xl bg-[color:var(--ivory)] border border-[color:var(--border)] shadow-[var(--shadow-luxury)]">
+            <ShieldCheck size={30} className="text-[color:var(--gold)]" strokeWidth={1.6} />
+            <h3 className="mt-4 text-2xl font-semibold text-foreground">Our Mission</h3>
             <p className="mt-3 text-muted-foreground leading-relaxed">
               To bridge governance, communities, organizations and technology through practical solutions that promote awareness, growth, collaboration and sustainable development.
             </p>
@@ -355,24 +382,24 @@ function useCountUp(target: number, duration = 2000) {
 function Counter({ target, suffix = "+", label }: { target: number; suffix?: string; label: string }) {
   const { val, ref } = useCountUp(target);
   return (
-    <div ref={ref} className="text-center p-6 sm:p-7 rounded-2xl bg-white/60 backdrop-blur border border-[color:var(--border)]">
-      <div className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight gold-shimmer">
+    <div ref={ref} className="text-center p-5 sm:p-7 rounded-2xl bg-white/70 backdrop-blur border border-[color:var(--border)]">
+      <div className="text-2xl sm:text-3xl lg:text-5xl font-semibold tracking-tight gold-shimmer">
         {val.toLocaleString()}{suffix}
       </div>
-      <div className="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-muted-foreground">{label}</div>
+      <div className="mt-2 text-[9px] sm:text-xs uppercase tracking-[0.2em] text-muted-foreground">{label}</div>
     </div>
   );
 }
 
 function Impact() {
   return (
-    <section className="py-20 sm:py-28 relative">
+    <section className="py-14 sm:py-20 relative">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>By the Numbers</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Our Impact</h2>
         </div>
-        <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto">
+        <div className="mt-10 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto">
           <Counter target={10000}   label="Community Members" />
           <Counter target={5000000} label="Campaign Reach" />
           <Counter target={120}     label="Business Clients" />
@@ -394,13 +421,13 @@ function WhyUs() {
     "Strict confidentiality and ethical standards",
   ];
   return (
-    <section id="why" className="py-20 sm:py-28">
+    <section id="why" className="py-14 sm:py-20">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>Why VISTARX</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Built for outcomes that endure.</h2>
         </div>
-        <div className="mt-14 grid md:grid-cols-2 gap-3 sm:gap-4 max-w-4xl mx-auto">
+        <div className="mt-10 sm:mt-12 grid md:grid-cols-2 gap-3 sm:gap-4 max-w-4xl mx-auto">
           {points.map(p => (
             <div key={p} className="flex items-start gap-3 p-5 sm:p-6 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur hover:border-[color:var(--gold)] hover:shadow-[var(--shadow-luxury)] transition-all duration-500">
               <CheckCircle2 className="text-[color:var(--gold)] shrink-0 mt-0.5" strokeWidth={1.6} />
@@ -413,7 +440,7 @@ function WhyUs() {
   );
 }
 
-/* ---------- Join Us Form (EmailJS + SheetDB) ---------- */
+/* ---------- Join Us Form (FormSubmit) ---------- */
 function JoinUs() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -424,7 +451,9 @@ function JoinUs() {
     const fd = new FormData(form);
     const payload = Object.fromEntries(fd.entries()) as Record<string, string>;
 
-    // Lightweight validation
+    // Honeypot — bots fill _gotcha
+    if (payload._gotcha) return;
+
     const name = (payload.name || "").trim();
     const email = (payload.email || "").trim();
     const phone = (payload.phone || "").trim();
@@ -437,52 +466,24 @@ function JoinUs() {
     setStatus("submitting");
     setErrorMsg("");
 
-    const now = new Date();
-    const submitted_date = now.toLocaleDateString();
-    const submitted_time = now.toLocaleTimeString();
-
-    // 1) EmailJS — send notification email
-    const emailReq = fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        service_id: EMAILJS_SERVICE_ID,
-        template_id: EMAILJS_TEMPLATE_ID,
-        user_id: EMAILJS_PUBLIC_KEY,
-        template_params: {
-          to_email: NOTIFY_EMAIL,
-          subject: "Connected Client Via Join Community Form",
-          name, phone, email,
-          location: payload.location ?? "",
-          message: payload.message ?? "",
-          submitted_date,
-          submitted_time,
-        },
-      }),
-    });
-
-    // 2) SheetDB — store in Google Sheet
-    const sheetReq = fetch(SHEETDB_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        data: {
-          Name: name, Phone: phone, Email: email,
-          Location: payload.location ?? "", Message: payload.message ?? "",
-          Submitted: `${submitted_date} ${submitted_time}`,
-        },
-      }),
-    }).catch(() => null);
-
     try {
-      const [emailRes] = await Promise.all([emailReq, sheetReq]);
-      if (emailRes.ok) {
-        setStatus("success");
-        form.reset();
-      } else {
-        setStatus("error");
-        setErrorMsg("Could not send right now. Please try again or email us directly.");
-      }
+      const res = await fetch(FORMSUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: "New VISTARX Join Community Submission",
+          _template: "table",
+          _captcha: "false",
+          Name: name,
+          Phone: phone,
+          Email: email,
+          Location: payload.location ?? "",
+          Message: payload.message ?? "",
+          Submitted: new Date().toLocaleString(),
+        }),
+      });
+      if (res.ok) { setStatus("success"); form.reset(); }
+      else { setStatus("error"); setErrorMsg("Could not send right now. Please try again or email us directly."); }
     } catch {
       setStatus("error");
       setErrorMsg("Network error. Please try again.");
@@ -490,31 +491,33 @@ function JoinUs() {
   }
 
   return (
-    <section id="join" className="py-20 sm:py-28">
-      <div className="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+    <section id="join" className="py-14 sm:py-20">
+      <div className="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
         <div>
           <Eyebrow>Get Involved</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Join our community.</h2>
-          <p className="mt-6 text-muted-foreground leading-relaxed">
+          <p className="mt-5 text-muted-foreground leading-relaxed">
             Whether you're a candidate, business leader, volunteer or citizen — partner with VISTARX to shape India's future.
           </p>
-          <div className="mt-8 space-y-3">
+          <div className="mt-6 space-y-3">
             {[
               ["For Leaders & Candidates", "Personalized strategy, branding and campaign management."],
               ["For Businesses", "Growth consulting, marketing and digital transformation."],
               ["For Citizens & Volunteers", "Be part of community-driven impact initiatives."],
             ].map(([t, d]) => (
-              <div key={t} className="p-5 rounded-2xl bg-white/60 backdrop-blur border border-[color:var(--border)] hover:border-[color:var(--gold)] transition">
+              <div key={t} className="p-4 sm:p-5 rounded-2xl bg-white/60 backdrop-blur border border-[color:var(--border)] hover:border-[color:var(--gold)] transition">
                 <div className="font-semibold text-foreground">{t}</div>
                 <div className="text-sm text-muted-foreground mt-1">{d}</div>
               </div>
             ))}
           </div>
         </div>
-        <form onSubmit={onSubmit} className="bg-white/80 backdrop-blur rounded-3xl p-6 sm:p-8 border border-[color:var(--border)] shadow-[var(--shadow-luxury)]">
+        <form onSubmit={onSubmit} className="bg-white/85 backdrop-blur rounded-3xl p-5 sm:p-8 border border-[color:var(--border)] shadow-[var(--shadow-luxury)]">
           <h3 className="text-xl sm:text-2xl font-semibold text-foreground">Connect with us</h3>
           <p className="text-sm text-muted-foreground mt-1">We respond within one business day.</p>
-          <div className="mt-6 grid sm:grid-cols-2 gap-4">
+          {/* Honeypot */}
+          <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
+          <div className="mt-5 grid sm:grid-cols-2 gap-3 sm:gap-4">
             <Field label="Full Name" name="name" required maxLength={100} />
             <Field label="Phone Number" name="phone" type="tel" required maxLength={20} />
             <Field label="Email" name="email" type="email" required maxLength={200} className="sm:col-span-2" />
@@ -527,7 +530,7 @@ function JoinUs() {
             </div>
           </div>
           <button type="submit" disabled={status === "submitting"}
-            className="tap mt-6 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-foreground text-[color:var(--primary-foreground)] font-medium hover:bg-[color:var(--charcoal)] transition disabled:opacity-60 shadow-[var(--shadow-luxury)]">
+            className="tap mt-5 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-foreground text-[color:var(--primary-foreground)] font-medium hover:bg-[color:var(--charcoal)] transition disabled:opacity-60 shadow-[var(--shadow-luxury)]">
             {status === "submitting" ? "Sending…" : (<><Send size={16} /> Submit</>)}
           </button>
           {status === "success" && (
@@ -563,31 +566,31 @@ function Contact() {
   const address = "#80, Yarandanahalli, Near TuguTec Gate, Bommasandra Industrial Layout, Electronic City, Bengaluru, Karnataka – 560099";
   const mapsQuery = encodeURIComponent(address);
   return (
-    <section id="contact" className="py-20 sm:py-28">
+    <section id="contact" className="py-14 sm:py-20">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
-          <img src={LOGO} alt="VISTARX" className="h-14 sm:h-16 w-auto mx-auto mb-5" />
+          <img src={LOGO} alt="VISTARX" className="h-12 sm:h-16 w-auto mx-auto mb-4" />
           <Eyebrow>Contact</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Let's begin a conversation.</h2>
         </div>
-        <div className="mt-14 grid sm:grid-cols-3 gap-4 sm:gap-5 max-w-4xl mx-auto">
+        <div className="mt-10 sm:mt-12 grid sm:grid-cols-3 gap-3 sm:gap-5 max-w-4xl mx-auto">
           {[
             { icon: Phone, t: "Call",  d: PHONE,        href: `tel:${PHONE_TEL}` },
             { icon: Mail,  t: "Email", d: PUBLIC_EMAIL, href: `mailto:${PUBLIC_EMAIL}` },
             { icon: MapPin,t: "Visit", d: "Bengaluru, India", href: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}` },
           ].map(({ icon: Icon, t, d, href }) => (
             <a key={t} href={href} target={t === "Visit" ? "_blank" : undefined} rel="noreferrer"
-              className="tap p-6 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur text-center hover:shadow-[var(--shadow-luxury)] hover:border-[color:var(--gold)] hover:-translate-y-1 transition-all duration-500">
-              <div className="w-12 h-12 rounded-full border border-[color:var(--gold)]/40 mx-auto flex items-center justify-center text-[color:var(--gold)]">
+              className="tap p-5 sm:p-6 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur text-center hover:shadow-[var(--shadow-luxury)] hover:border-[color:var(--gold)] hover:-translate-y-1 transition-all duration-500">
+              <div className="w-12 h-12 rounded-full border border-[color:var(--gold)]/50 mx-auto flex items-center justify-center text-[color:var(--gold)]">
                 <Icon size={20} strokeWidth={1.6} />
               </div>
-              <div className="mt-4 font-semibold text-foreground">{t}</div>
+              <div className="mt-3 font-semibold text-foreground">{t}</div>
               <div className="text-sm text-muted-foreground mt-1 break-words">{d}</div>
             </a>
           ))}
         </div>
-        <div className="mt-8 max-w-5xl mx-auto grid lg:grid-cols-2 gap-5 items-stretch">
-          <div className="p-6 sm:p-8 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur">
+        <div className="mt-6 max-w-5xl mx-auto grid lg:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+          <div className="p-5 sm:p-8 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur">
             <div className="flex items-start gap-3">
               <MapPin className="text-[color:var(--gold)] shrink-0 mt-1" strokeWidth={1.6} />
               <div>
@@ -604,11 +607,11 @@ function Contact() {
               </div>
             </div>
           </div>
-          <div className="rounded-2xl overflow-hidden border border-[color:var(--border)] min-h-[280px] bg-white/40">
+          <div className="rounded-2xl overflow-hidden border border-[color:var(--border)] min-h-[240px] sm:min-h-[280px] bg-white/40">
             <iframe
               title="VISTARX Solutions Location"
               src={`https://www.google.com/maps?q=${mapsQuery}&output=embed`}
-              className="w-full h-full min-h-[280px]"
+              className="w-full h-full min-h-[240px] sm:min-h-[280px]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
@@ -622,43 +625,43 @@ function Contact() {
 /* ---------- Footer ---------- */
 function Footer() {
   return (
-    <footer className="text-white relative" style={{ background: "var(--gradient-dark)" }}>
-      <div className="container mx-auto px-4 sm:px-6 py-14 grid md:grid-cols-4 gap-10">
+    <footer className="text-foreground relative border-t border-[color:var(--border)]" style={{ background: "linear-gradient(180deg,#F5F4F0 0%, #EDEAE2 100%)" }}>
+      <div className="container mx-auto px-4 sm:px-6 py-10 sm:py-12 grid md:grid-cols-4 gap-8 sm:gap-10">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <img src={LOGO} alt="VISTARX" className="h-12 w-auto bg-white rounded-lg p-1.5" />
+            <img src={LOGO} alt="VISTARX" className="h-11 w-auto" />
             <div>
               <div className="font-semibold text-base">VISTARX SOLUTIONS PVT. LTD.</div>
               <div className="text-[10px] text-[color:var(--gold)] font-semibold tracking-[0.25em] uppercase">Voice of People</div>
             </div>
           </div>
-          <p className="text-sm text-white/65 mt-5 max-w-md leading-relaxed">
+          <p className="text-sm text-muted-foreground mt-4 max-w-md leading-relaxed">
             Premium consulting, political strategy, marketing and community engagement — empowering leaders, businesses and communities across India.
           </p>
         </div>
         <div>
-          <div className="font-semibold mb-3 text-sm uppercase tracking-wider text-[color:var(--gold)]">Explore</div>
-          <ul className="space-y-2 text-sm text-white/75">
-            <li><a href="#about" className="hover:text-white transition">About</a></li>
-            <li><a href="#services" className="hover:text-white transition">Services</a></li>
-            <li><a href="#vision" className="hover:text-white transition">Vision & Mission</a></li>
-            <li><a href="#join" className="hover:text-white transition">Join Community</a></li>
-            <li><a href="#contact" className="hover:text-white transition">Contact</a></li>
+          <div className="font-semibold mb-3 text-xs uppercase tracking-[0.2em] text-[color:var(--gold)]">Explore</div>
+          <ul className="space-y-2 text-sm text-foreground/75">
+            <li><a href="#about" className="hover:text-foreground transition">About</a></li>
+            <li><a href="#services" className="hover:text-foreground transition">Services</a></li>
+            <li><a href="#vision" className="hover:text-foreground transition">Vision & Mission</a></li>
+            <li><a href="#join" className="hover:text-foreground transition">Join Community</a></li>
+            <li><a href="#contact" className="hover:text-foreground transition">Contact</a></li>
           </ul>
         </div>
         <div>
-          <div className="font-semibold mb-3 text-sm uppercase tracking-wider text-[color:var(--gold)]">Reach Us</div>
-          <ul className="space-y-2 text-sm text-white/75">
-            <li><a href={`tel:${PHONE_TEL}`} className="hover:text-white transition">{PHONE}</a></li>
-            <li><a href={`mailto:${PUBLIC_EMAIL}`} className="hover:text-white transition break-all">{PUBLIC_EMAIL}</a></li>
-            <li className="text-white/55 text-xs mt-2 leading-relaxed">Electronic City, Bengaluru – 560099</li>
+          <div className="font-semibold mb-3 text-xs uppercase tracking-[0.2em] text-[color:var(--gold)]">Reach Us</div>
+          <ul className="space-y-2 text-sm text-foreground/75">
+            <li><a href={`tel:${PHONE_TEL}`} className="hover:text-foreground transition">{PHONE}</a></li>
+            <li><a href={`mailto:${PUBLIC_EMAIL}`} className="hover:text-foreground transition break-all">{PUBLIC_EMAIL}</a></li>
+            <li className="text-muted-foreground text-xs mt-2 leading-relaxed">Electronic City, Bengaluru – 560099</li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="container mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+      <div className="border-t border-[color:var(--border)]">
+        <div className="container mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
           <div>© {new Date().getFullYear()} VISTARX SOLUTIONS PVT. LTD. All rights reserved.</div>
-          <div className="tracking-[0.3em] uppercase text-[color:var(--gold)]/80">Voice of People</div>
+          <div className="tracking-[0.3em] uppercase text-[color:var(--gold)]">Voice of People</div>
         </div>
       </div>
     </footer>
@@ -693,12 +696,12 @@ function AIAssistant() {
       </button>
       {open && (
         <div className="fixed bottom-24 right-5 z-40 w-[340px] max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-[var(--shadow-luxury)] border border-[color:var(--border)] overflow-hidden animate-fade-up">
-          <div className="px-5 py-4 flex items-center gap-3 border-b border-[color:var(--border)]" style={{ background: "var(--gradient-dark)" }}>
+          <div className="px-5 py-4 flex items-center gap-3 border-b border-[color:var(--border)] bg-[color:var(--ivory)]">
             <div className="w-9 h-9 rounded-full border border-[color:var(--gold)]/50 flex items-center justify-center text-[color:var(--gold)]">
               <Bot size={18} strokeWidth={1.6} />
             </div>
             <div>
-              <div className="font-semibold text-sm text-white">VISTARX Assistant</div>
+              <div className="font-semibold text-sm text-foreground">VISTARX Assistant</div>
               <div className="text-[10px] text-[color:var(--gold)] tracking-widest uppercase">Voice of People</div>
             </div>
           </div>
