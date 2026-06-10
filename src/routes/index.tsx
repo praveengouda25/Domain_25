@@ -266,6 +266,13 @@ function About() {
               </li>
             ))}
           </ul>
+          <ReadMore>
+            <div className="space-y-4 text-muted-foreground leading-relaxed">
+              <p>Founded with a singular ambition — to elevate the standard of political and corporate consulting in India — VISTARX brings together strategists, researchers, technologists and creative directors under one disciplined roof.</p>
+              <p>We invest in long-term relationships rather than transactional engagements. Every mandate is led by senior partners, supported by domain analysts and grounded in primary field research, ensuring counsel that is both rigorous and field-ready.</p>
+              <p>From Tier-1 metros to constituency-level outreach, our teams have shaped narratives, won mandates and built enduring brands — quietly, ethically and with measurable outcomes.</p>
+            </div>
+          </ReadMore>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {[
