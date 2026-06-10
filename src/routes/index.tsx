@@ -294,6 +294,33 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
+/* ---------- ReadMore (smooth expand) ---------- */
+function ReadMore({ children, labelMore = "Read more", labelLess = "Show less" }: { children: React.ReactNode; labelMore?: string; labelLess?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mt-4">
+      <div
+        className="grid transition-[grid-template-rows,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{ gridTemplateRows: open ? "1fr" : "0fr", opacity: open ? 1 : 0 }}
+        aria-hidden={!open}
+      >
+        <div className="overflow-hidden">
+          <div className="pt-2">{children}</div>
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        className="tap mt-4 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-[color:var(--gold)] hover:text-foreground transition-colors group"
+        aria-expanded={open}
+      >
+        <span>{open ? labelLess : labelMore}</span>
+        <span className={`inline-block w-6 h-px bg-[color:var(--gold)] transition-transform duration-500 ${open ? "rotate-180" : ""}`} />
+      </button>
+    </div>
+  );
+}
+
 /* ---------- Services (light luxury) ---------- */
 function Services() {
   const items = [
