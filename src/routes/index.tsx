@@ -211,7 +211,7 @@ function Hero() {
             <Sparkles size={12} className="text-[color:var(--gold)]" /> Voice of People
           </span>
           <h1 className="mt-5 text-[2rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-foreground tracking-tight min-h-[3.6em] sm:min-h-[1.2em]">
-            <Typewriter words={["Strategy.", "Influence.", "Lasting Impact."]} />
+            <Typewriter text="Strategy. Influence. Lasting Impact." />
           </h1>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
             VISTARX Solutions Pvt. Ltd. is a premium consulting partner to political leaders, enterprises and communities — pairing rigorous research with elegant execution.
