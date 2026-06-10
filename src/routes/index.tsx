@@ -494,6 +494,25 @@ function WhyUs() {
             </div>
           ))}
         </div>
+        <div className="max-w-4xl mx-auto">
+          <ReadMore labelMore="See deeper advantages" labelLess="Hide advantages">
+            <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
+              {[
+                ["Senior-led engagements", "Every mandate is owned by a partner — no junior hand-offs, no template strategies."],
+                ["Integrated stack", "Strategy, research, creative, digital and field — under one roof, with one accountable team."],
+                ["Speed without compromise", "Battle-tested SOPs let us mobilize war-rooms in 48 hours without losing rigor."],
+                ["Discretion by default", "NDAs, segregated workspaces and need-to-know access — confidentiality is a culture, not a clause."],
+                ["Outcome-linked partnership", "We align on KPIs upfront and report transparently, cycle after cycle."],
+                ["Long-term institutional memory", "Insights, dashboards and learnings stay with you — building compounding advantage over time."],
+              ].map(([t, d]) => (
+                <div key={t} className="p-5 sm:p-6 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur">
+                  <div className="font-semibold text-foreground">{t}</div>
+                  <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{d}</p>
+                </div>
+              ))}
+            </div>
+          </ReadMore>
+        </div>
       </div>
     </section>
   );
