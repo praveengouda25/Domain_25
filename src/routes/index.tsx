@@ -91,7 +91,7 @@ function Nav() {
     <header className="sticky top-0 z-50 glass border-b border-[color:var(--border)]">
       <div className="container mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5">
-          <img src={LOGO} alt="VISTARX Solutions Pvt. Ltd." className="h-8 sm:h-10 w-auto" />
+          <img src={LOGO} alt="VISTARX Solutions Pvt. Ltd." className="h-8 sm:h-10 w-auto text-slate-300 text-lg" />
           <div className="leading-tight hidden sm:block">
             <div className="font-semibold text-foreground text-[13px] tracking-wide">VISTARX SOLUTIONS</div>
             <div className="text-[9px] text-[color:var(--gold)] tracking-[0.25em] font-semibold uppercase">Voice of People</div>
