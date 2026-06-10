@@ -357,6 +357,25 @@ function Services() {
             </div>
           ))}
         </div>
+        <div className="max-w-3xl mx-auto text-center">
+          <ReadMore labelMore="Explore the full capability stack" labelLess="Collapse capabilities">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-5 text-left">
+              {[
+                ["Research & Polling", "Constituency mapping, opinion polls, sentiment tracking and segmentation studies that ground every decision in evidence."],
+                ["Creative Studio", "In-house film, photography, design and copy — crafted for premium narratives across press, screen and social."],
+                ["War Room & Analytics", "Real-time dashboards, rapid response cells and influence monitoring during high-stakes cycles."],
+                ["Digital Performance", "Programmatic, paid social, micro-targeted creative and conversion-first funnels for measurable reach."],
+                ["Reputation Management", "Crisis playbooks, narrative correction, executive positioning and long-form thought leadership."],
+                ["Field Operations", "Booth-level mobilization, volunteer training, door-to-door programs and event execution at scale."],
+              ].map(([t, d]) => (
+                <div key={t} className="p-5 rounded-2xl bg-white/70 backdrop-blur border border-[color:var(--border)]">
+                  <div className="font-semibold text-foreground">{t}</div>
+                  <div className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{d}</div>
+                </div>
+              ))}
+            </div>
+          </ReadMore>
+        </div>
       </div>
     </section>
   );
