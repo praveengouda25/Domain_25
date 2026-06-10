@@ -135,7 +135,7 @@ function Nav() {
   );
 }
 
-/* ---------- Ashoka Chakra — refined gold luxury, 24 detailed spokes ---------- */
+/* ---------- Ashoka Chakra — premium gold, clean 24-spoke wheel ---------- */
 function AshokaChakra() {
   const spokes = Array.from({ length: 24 });
   return (
@@ -148,52 +148,50 @@ function AshokaChakra() {
         </linearGradient>
       </defs>
 
-      {/* Outer rings */}
-      <circle cx="100" cy="100" r="94" fill="none" stroke="url(#goldGrad)" strokeWidth="1.2" opacity="0.55" />
-      <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldGrad)" strokeWidth="2.4" />
-      <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" strokeWidth="0.8" opacity="0.55" />
+      {/* Outer rim (single clean ring) */}
+      <circle cx="100" cy="100" r="92" fill="none" stroke="url(#goldGrad)" strokeWidth="2.5" />
+      <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldGrad)" strokeWidth="0.6" opacity="0.4" />
 
       {/* Inner hub */}
-      <circle cx="100" cy="100" r="14" fill="none" stroke="url(#goldGrad)" strokeWidth="1.6" />
-      <circle cx="100" cy="100" r="6"  fill="url(#goldGrad)" />
+      <circle cx="100" cy="100" r="12" fill="none" stroke="url(#goldGrad)" strokeWidth="1.8" />
+      <circle cx="100" cy="100" r="4"  fill="url(#goldGrad)" />
 
-      {/* 24 spokes with tapered tips */}
+      {/* 24 clean spokes from hub to rim */}
       {spokes.map((_, i) => {
         const angle = (i * 360) / 24;
         return (
-          <g key={i} transform={`rotate(${angle} 100 100)`}>
-            <line x1="100" y1="86" x2="100" y2="16" stroke="url(#goldGrad)" strokeWidth="1.4" strokeLinecap="round" />
-            {/* outer arrow head */}
-            <polygon points="100,12 97.4,20 102.6,20" fill="url(#goldGrad)" />
-            {/* small bead near hub */}
-            <circle cx="100" cy="82" r="1.4" fill="url(#goldGrad)" />
-          </g>
+          <line
+            key={i}
+            x1="100" y1="12" x2="100" y2="88"
+            stroke="url(#goldGrad)"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            transform={`rotate(${angle} 100 100)`}
+          />
         );
       })}
     </svg>
   );
 }
 
-/* ---------- Typewriter ---------- */
-function Typewriter({ words, className = "" }: { words: string[]; className?: string }) {
-  const [i, setI] = useState(0);
+/* ---------- Typewriter (single sentence, loops) ---------- */
+function Typewriter({ text: full, className = "" }: { text: string; className?: string }) {
   const [text, setText] = useState("");
   const [phase, setPhase] = useState<"typing" | "hold" | "deleting">("typing");
 
   useEffect(() => {
-    const word = words[i];
     let t: ReturnType<typeof setTimeout>;
     if (phase === "typing") {
-      if (text.length < word.length) t = setTimeout(() => setText(word.slice(0, text.length + 1)), 90);
-      else t = setTimeout(() => setPhase("hold"), 1400);
+      if (text.length < full.length) t = setTimeout(() => setText(full.slice(0, text.length + 1)), 75);
+      else t = setTimeout(() => setPhase("hold"), 2200);
     } else if (phase === "hold") {
-      t = setTimeout(() => setPhase("deleting"), 900);
+      t = setTimeout(() => setPhase("deleting"), 1600);
     } else {
-      if (text.length > 0) t = setTimeout(() => setText(word.slice(0, text.length - 1)), 45);
-      else { setPhase("typing"); setI((i + 1) % words.length); }
+      if (text.length > 0) t = setTimeout(() => setText(full.slice(0, text.length - 1)), 35);
+      else { setPhase("typing"); }
     }
     return () => clearTimeout(t);
-  }, [text, phase, i, words]);
+  }, [text, phase, full]);
 
   return (
     <span className={className}>
