@@ -79,6 +79,13 @@ function AnimatedBackground() {
 /* ---------- Nav ---------- */
 function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const links = [
     { href: "#about", label: "About" },
     { href: "#services", label: "Services" },
@@ -88,20 +95,21 @@ function Nav() {
     { href: "#contact", label: "Contact" },
   ];
   return (
-    <header className="sticky top-0 z-50 glass border-b border-[color:var(--border)]">
-      <div className="container mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5">
-          <img src={LOGO} alt="VISTARX Solutions Pvt. Ltd." className="h-8 sm:h-10 w-auto text-slate-300 text-lg" />
+    <header className={`sticky top-0 z-50 transition-all duration-500 ${scrolled ? "bg-white/85 backdrop-blur-xl border-b border-[color:var(--border)] shadow-[0_4px_24px_-12px_rgba(26,26,26,0.18)]" : "bg-white/30 backdrop-blur-md border-b border-transparent"}`}>
+      <div className={`container mx-auto px-4 sm:px-8 flex items-center justify-between transition-all duration-500 ${scrolled ? "h-16 sm:h-20" : "h-20 sm:h-28"}`}>
+        <a href="#top" className="flex items-center gap-3 sm:gap-4">
+          <img src={LOGO} alt="VISTARX Solutions Pvt. Ltd."
+               className={`w-auto transition-all duration-500 drop-shadow-[0_2px_8px_rgba(200,169,107,0.25)] ${scrolled ? "h-10 sm:h-12" : "h-14 sm:h-20"}`} />
           <div className="leading-tight hidden sm:block">
-            <div className="font-semibold text-foreground text-[13px] tracking-wide">VISTARX SOLUTIONS</div>
-            <div className="text-[9px] text-[color:var(--gold)] tracking-[0.25em] font-semibold uppercase">Voice of People</div>
+            <div className={`font-semibold text-foreground tracking-wide transition-all ${scrolled ? "text-sm" : "text-base lg:text-lg"}`}>VISTARX SOLUTIONS</div>
+            <div className="text-[10px] text-[color:var(--gold)] tracking-[0.28em] font-semibold uppercase mt-0.5">Voice of People</div>
           </div>
         </a>
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-8">
           {links.map(l => (
-            <a key={l.href} href={l.href} className="text-sm font-medium text-foreground/75 hover:text-foreground transition-colors">{l.label}</a>
+            <a key={l.href} href={l.href} className="text-sm font-medium text-foreground/75 hover:text-[color:var(--gold)] transition-colors">{l.label}</a>
           ))}
-          <a href="#join" className="inline-flex items-center px-5 py-2.5 rounded-full bg-foreground text-[color:var(--primary-foreground)] text-sm font-medium hover:bg-[color:var(--charcoal)] transition shadow-sm">
+          <a href="#join" className="inline-flex items-center px-6 py-2.5 rounded-full bg-foreground text-[color:var(--primary-foreground)] text-sm font-medium hover:bg-[color:var(--charcoal)] transition shadow-sm">
             Get in touch
           </a>
         </nav>
