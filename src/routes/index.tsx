@@ -79,6 +79,13 @@ function AnimatedBackground() {
 /* ---------- Nav ---------- */
 function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const links = [
     { href: "#about", label: "About" },
     { href: "#services", label: "Services" },
@@ -88,20 +95,21 @@ function Nav() {
     { href: "#contact", label: "Contact" },
   ];
   return (
-    <header className="sticky top-0 z-50 glass border-b border-[color:var(--border)]">
-      <div className="container mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5">
-          <img src={LOGO} alt="VISTARX Solutions Pvt. Ltd." className="h-8 sm:h-10 w-auto text-slate-300 text-lg" />
+    <header className={`sticky top-0 z-50 transition-all duration-500 ${scrolled ? "bg-white/85 backdrop-blur-xl border-b border-[color:var(--border)] shadow-[0_4px_24px_-12px_rgba(26,26,26,0.18)]" : "bg-white/30 backdrop-blur-md border-b border-transparent"}`}>
+      <div className={`container mx-auto px-4 sm:px-8 flex items-center justify-between transition-all duration-500 ${scrolled ? "h-16 sm:h-20" : "h-20 sm:h-28"}`}>
+        <a href="#top" className="flex items-center gap-3 sm:gap-4">
+          <img src={LOGO} alt="VISTARX Solutions Pvt. Ltd."
+               className={`w-auto transition-all duration-500 drop-shadow-[0_2px_8px_rgba(200,169,107,0.25)] ${scrolled ? "h-10 sm:h-12" : "h-14 sm:h-20"}`} />
           <div className="leading-tight hidden sm:block">
-            <div className="font-semibold text-foreground text-[13px] tracking-wide">VISTARX SOLUTIONS</div>
-            <div className="text-[9px] text-[color:var(--gold)] tracking-[0.25em] font-semibold uppercase">Voice of People</div>
+            <div className={`font-semibold text-foreground tracking-wide transition-all ${scrolled ? "text-sm" : "text-base lg:text-lg"}`}>VISTARX SOLUTIONS</div>
+            <div className="text-[10px] text-[color:var(--gold)] tracking-[0.28em] font-semibold uppercase mt-0.5">Voice of People</div>
           </div>
         </a>
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-8">
           {links.map(l => (
-            <a key={l.href} href={l.href} className="text-sm font-medium text-foreground/75 hover:text-foreground transition-colors">{l.label}</a>
+            <a key={l.href} href={l.href} className="text-sm font-medium text-foreground/75 hover:text-[color:var(--gold)] transition-colors">{l.label}</a>
           ))}
-          <a href="#join" className="inline-flex items-center px-5 py-2.5 rounded-full bg-foreground text-[color:var(--primary-foreground)] text-sm font-medium hover:bg-[color:var(--charcoal)] transition shadow-sm">
+          <a href="#join" className="inline-flex items-center px-6 py-2.5 rounded-full bg-foreground text-[color:var(--primary-foreground)] text-sm font-medium hover:bg-[color:var(--charcoal)] transition shadow-sm">
             Get in touch
           </a>
         </nav>
@@ -127,7 +135,7 @@ function Nav() {
   );
 }
 
-/* ---------- Ashoka Chakra — refined gold luxury, 24 detailed spokes ---------- */
+/* ---------- Ashoka Chakra — premium gold, clean 24-spoke wheel ---------- */
 function AshokaChakra() {
   const spokes = Array.from({ length: 24 });
   return (
@@ -140,52 +148,50 @@ function AshokaChakra() {
         </linearGradient>
       </defs>
 
-      {/* Outer rings */}
-      <circle cx="100" cy="100" r="94" fill="none" stroke="url(#goldGrad)" strokeWidth="1.2" opacity="0.55" />
-      <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldGrad)" strokeWidth="2.4" />
-      <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" strokeWidth="0.8" opacity="0.55" />
+      {/* Outer rim (single clean ring) */}
+      <circle cx="100" cy="100" r="92" fill="none" stroke="url(#goldGrad)" strokeWidth="2.5" />
+      <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldGrad)" strokeWidth="0.6" opacity="0.4" />
 
       {/* Inner hub */}
-      <circle cx="100" cy="100" r="14" fill="none" stroke="url(#goldGrad)" strokeWidth="1.6" />
-      <circle cx="100" cy="100" r="6"  fill="url(#goldGrad)" />
+      <circle cx="100" cy="100" r="12" fill="none" stroke="url(#goldGrad)" strokeWidth="1.8" />
+      <circle cx="100" cy="100" r="4"  fill="url(#goldGrad)" />
 
-      {/* 24 spokes with tapered tips */}
+      {/* 24 clean spokes from hub to rim */}
       {spokes.map((_, i) => {
         const angle = (i * 360) / 24;
         return (
-          <g key={i} transform={`rotate(${angle} 100 100)`}>
-            <line x1="100" y1="86" x2="100" y2="16" stroke="url(#goldGrad)" strokeWidth="1.4" strokeLinecap="round" />
-            {/* outer arrow head */}
-            <polygon points="100,12 97.4,20 102.6,20" fill="url(#goldGrad)" />
-            {/* small bead near hub */}
-            <circle cx="100" cy="82" r="1.4" fill="url(#goldGrad)" />
-          </g>
+          <line
+            key={i}
+            x1="100" y1="12" x2="100" y2="88"
+            stroke="url(#goldGrad)"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            transform={`rotate(${angle} 100 100)`}
+          />
         );
       })}
     </svg>
   );
 }
 
-/* ---------- Typewriter ---------- */
-function Typewriter({ words, className = "" }: { words: string[]; className?: string }) {
-  const [i, setI] = useState(0);
+/* ---------- Typewriter (single sentence, loops) ---------- */
+function Typewriter({ text: full, className = "" }: { text: string; className?: string }) {
   const [text, setText] = useState("");
   const [phase, setPhase] = useState<"typing" | "hold" | "deleting">("typing");
 
   useEffect(() => {
-    const word = words[i];
     let t: ReturnType<typeof setTimeout>;
     if (phase === "typing") {
-      if (text.length < word.length) t = setTimeout(() => setText(word.slice(0, text.length + 1)), 90);
-      else t = setTimeout(() => setPhase("hold"), 1400);
+      if (text.length < full.length) t = setTimeout(() => setText(full.slice(0, text.length + 1)), 75);
+      else t = setTimeout(() => setPhase("hold"), 2200);
     } else if (phase === "hold") {
-      t = setTimeout(() => setPhase("deleting"), 900);
+      t = setTimeout(() => setPhase("deleting"), 1600);
     } else {
-      if (text.length > 0) t = setTimeout(() => setText(word.slice(0, text.length - 1)), 45);
-      else { setPhase("typing"); setI((i + 1) % words.length); }
+      if (text.length > 0) t = setTimeout(() => setText(full.slice(0, text.length - 1)), 35);
+      else { setPhase("typing"); }
     }
     return () => clearTimeout(t);
-  }, [text, phase, i, words]);
+  }, [text, phase, full]);
 
   return (
     <span className={className}>
@@ -204,8 +210,8 @@ function Hero() {
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-[11px] font-semibold text-foreground/80 uppercase tracking-[0.2em]">
             <Sparkles size={12} className="text-[color:var(--gold)]" /> Voice of People
           </span>
-          <h1 className="mt-5 text-[2rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-foreground tracking-tight min-h-[3.6em] sm:min-h-[1.2em]">
-            <Typewriter words={["Strategy.", "Influence.", "Lasting Impact."]} />
+          <h1 className="mt-5 text-[2.2rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-foreground tracking-tight min-h-[4.4em] sm:min-h-[2.6em] lg:min-h-[2.4em]">
+            <Typewriter text="Strategy. Influence. Lasting Impact." />
           </h1>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
             VISTARX Solutions Pvt. Ltd. is a premium consulting partner to political leaders, enterprises and communities — pairing rigorous research with elegant execution.
@@ -260,6 +266,13 @@ function About() {
               </li>
             ))}
           </ul>
+          <ReadMore>
+            <div className="space-y-4 text-muted-foreground leading-relaxed">
+              <p>Founded with a singular ambition — to elevate the standard of political and corporate consulting in India — VISTARX brings together strategists, researchers, technologists and creative directors under one disciplined roof.</p>
+              <p>We invest in long-term relationships rather than transactional engagements. Every mandate is led by senior partners, supported by domain analysts and grounded in primary field research, ensuring counsel that is both rigorous and field-ready.</p>
+              <p>From Tier-1 metros to constituency-level outreach, our teams have shaped narratives, won mandates and built enduring brands — quietly, ethically and with measurable outcomes.</p>
+            </div>
+          </ReadMore>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {[
@@ -284,6 +297,33 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div className="inline-flex items-center gap-2 uppercase tracking-[0.28em] font-semibold text-base text-[color:var(--gold)]">
       <span className="w-6 h-px bg-[color:var(--gold)]" /> {children}
+    </div>
+  );
+}
+
+/* ---------- ReadMore (smooth expand) ---------- */
+function ReadMore({ children, labelMore = "Read more", labelLess = "Show less" }: { children: React.ReactNode; labelMore?: string; labelLess?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mt-4">
+      <div
+        className="grid transition-[grid-template-rows,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{ gridTemplateRows: open ? "1fr" : "0fr", opacity: open ? 1 : 0 }}
+        aria-hidden={!open}
+      >
+        <div className="overflow-hidden">
+          <div className="pt-2">{children}</div>
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        className="tap mt-4 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-[color:var(--gold)] hover:text-foreground transition-colors group"
+        aria-expanded={open}
+      >
+        <span>{open ? labelLess : labelMore}</span>
+        <span className={`inline-block w-6 h-px bg-[color:var(--gold)] transition-transform duration-500 ${open ? "rotate-180" : ""}`} />
+      </button>
     </div>
   );
 }
@@ -316,6 +356,25 @@ function Services() {
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{d}</p>
             </div>
           ))}
+        </div>
+        <div className="max-w-3xl mx-auto text-center">
+          <ReadMore labelMore="Explore the full capability stack" labelLess="Collapse capabilities">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-5 text-left">
+              {[
+                ["Research & Polling", "Constituency mapping, opinion polls, sentiment tracking and segmentation studies that ground every decision in evidence."],
+                ["Creative Studio", "In-house film, photography, design and copy — crafted for premium narratives across press, screen and social."],
+                ["War Room & Analytics", "Real-time dashboards, rapid response cells and influence monitoring during high-stakes cycles."],
+                ["Digital Performance", "Programmatic, paid social, micro-targeted creative and conversion-first funnels for measurable reach."],
+                ["Reputation Management", "Crisis playbooks, narrative correction, executive positioning and long-form thought leadership."],
+                ["Field Operations", "Booth-level mobilization, volunteer training, door-to-door programs and event execution at scale."],
+              ].map(([t, d]) => (
+                <div key={t} className="p-5 rounded-2xl bg-white/70 backdrop-blur border border-[color:var(--border)]">
+                  <div className="font-semibold text-foreground">{t}</div>
+                  <div className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{d}</div>
+                </div>
+              ))}
+            </div>
+          </ReadMore>
         </div>
       </div>
     </section>
@@ -434,6 +493,25 @@ function WhyUs() {
               <p className="text-foreground/85 text-sm sm:text-base">{p}</p>
             </div>
           ))}
+        </div>
+        <div className="max-w-4xl mx-auto">
+          <ReadMore labelMore="See deeper advantages" labelLess="Hide advantages">
+            <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
+              {[
+                ["Senior-led engagements", "Every mandate is owned by a partner — no junior hand-offs, no template strategies."],
+                ["Integrated stack", "Strategy, research, creative, digital and field — under one roof, with one accountable team."],
+                ["Speed without compromise", "Battle-tested SOPs let us mobilize war-rooms in 48 hours without losing rigor."],
+                ["Discretion by default", "NDAs, segregated workspaces and need-to-know access — confidentiality is a culture, not a clause."],
+                ["Outcome-linked partnership", "We align on KPIs upfront and report transparently, cycle after cycle."],
+                ["Long-term institutional memory", "Insights, dashboards and learnings stay with you — building compounding advantage over time."],
+              ].map(([t, d]) => (
+                <div key={t} className="p-5 sm:p-6 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur">
+                  <div className="font-semibold text-foreground">{t}</div>
+                  <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{d}</p>
+                </div>
+              ))}
+            </div>
+          </ReadMore>
         </div>
       </div>
     </section>
