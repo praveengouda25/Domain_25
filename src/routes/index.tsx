@@ -210,7 +210,7 @@ function Hero() {
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-[11px] font-semibold text-foreground/80 uppercase tracking-[0.2em]">
             <Sparkles size={12} className="text-[color:var(--gold)]" /> Voice of People
           </span>
-          <h1 className="mt-5 text-[2rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-foreground tracking-tight min-h-[3.6em] sm:min-h-[1.2em]">
+          <h1 className="mt-5 text-[2.2rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-foreground tracking-tight min-h-[4.4em] sm:min-h-[2.6em] lg:min-h-[2.4em]">
             <Typewriter text="Strategy. Influence. Lasting Impact." />
           </h1>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
