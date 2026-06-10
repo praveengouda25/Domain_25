@@ -282,7 +282,7 @@ function About() {
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="inline-flex items-center gap-2 uppercase tracking-[0.28em] font-semibold text-base">
+    <div className="inline-flex items-center gap-2 uppercase tracking-[0.28em] font-semibold text-base text-[color:var(--gold)]">
       <span className="w-6 h-px bg-[color:var(--gold)]" /> {children}
     </div>
   );
