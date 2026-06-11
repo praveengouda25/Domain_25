@@ -14,6 +14,29 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "VISTARX SOLUTIONS PVT. LTD. — Voice of People" },
       { property: "og:description", content: "Premium consulting, political strategy, marketing & community engagement." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://spark-forms-sheets.lovable.app/" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://spark-forms-sheets.lovable.app/" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "VISTARX Solutions Pvt. Ltd.",
+          url: "https://spark-forms-sheets.lovable.app",
+          telephone: "+91 73490 14661",
+          email: "vistarxsolutions@gmail.com",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Bengaluru",
+            addressRegion: "Karnataka",
+            addressCountry: "IN",
+          },
+        }),
+      },
     ],
   }),
   component: Home,
