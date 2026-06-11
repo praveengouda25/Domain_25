@@ -210,7 +210,8 @@ function Hero() {
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-[11px] font-semibold text-foreground/80 uppercase tracking-[0.2em]">
             <Sparkles size={12} className="text-[color:var(--gold)]" /> Voice of People
           </span>
-          <h1 className="mt-5 text-[2.2rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-foreground tracking-tight min-h-[4.4em] sm:min-h-[2.6em] lg:min-h-[2.4em]">
+          <h1 aria-label="VISTARX — Political Consulting and Strategic Marketing" className="mt-5 text-[2.2rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-foreground tracking-tight min-h-[4.4em] sm:min-h-[2.6em] lg:min-h-[2.4em]">
+            <span className="sr-only">VISTARX — Political Consulting and Strategic Marketing. </span>
             <Typewriter text="Strategy. Influence. Lasting Impact." />
           </h1>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -647,17 +648,17 @@ function Contact() {
     <section id="contact" className="py-14 sm:py-20">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
-          <img src={LOGO} alt="VISTARX" className="h-12 sm:h-16 w-auto mx-auto mb-4" />
+          <img src={LOGO} alt="VISTARX Solutions logo" className="h-12 sm:h-16 w-auto mx-auto mb-4" />
           <Eyebrow>Contact</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Let's begin a conversation.</h2>
         </div>
         <div className="mt-10 sm:mt-12 grid sm:grid-cols-3 gap-3 sm:gap-5 max-w-4xl mx-auto">
           {[
-            { icon: Phone, t: "Call",  d: PHONE,        href: `tel:${PHONE_TEL}` },
-            { icon: Mail,  t: "Email", d: PUBLIC_EMAIL, href: `mailto:${PUBLIC_EMAIL}` },
-            { icon: MapPin,t: "Visit", d: "Bengaluru, India", href: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}` },
-          ].map(({ icon: Icon, t, d, href }) => (
-            <a key={t} href={href} target={t === "Visit" ? "_blank" : undefined} rel="noreferrer"
+            { icon: Phone, t: "Call",  d: PHONE,        href: `tel:${PHONE_TEL}`, label: `Call ${PHONE}` },
+            { icon: Mail,  t: "Email", d: PUBLIC_EMAIL, href: `mailto:${PUBLIC_EMAIL}`, label: `Email ${PUBLIC_EMAIL}` },
+            { icon: MapPin,t: "Visit", d: "Bengaluru, India", href: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`, label: "Visit our Bengaluru office" },
+          ].map(({ icon: Icon, t, d, href, label }) => (
+            <a key={t} href={href} target={t === "Visit" ? "_blank" : undefined} rel="noreferrer" aria-label={label}
               className="tap p-5 sm:p-6 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur text-center hover:shadow-[var(--shadow-luxury)] hover:border-[color:var(--gold)] hover:-translate-y-1 transition-all duration-500">
               <div className="w-12 h-12 rounded-full border border-[color:var(--gold)]/50 mx-auto flex items-center justify-center text-[color:var(--gold)]">
                 <Icon size={20} strokeWidth={1.6} />
@@ -707,7 +708,7 @@ function Footer() {
       <div className="container mx-auto px-4 sm:px-6 py-10 sm:py-12 grid md:grid-cols-4 gap-8 sm:gap-10">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <img src={LOGO} alt="VISTARX" className="h-11 w-auto" />
+            <img src={LOGO} alt="VISTARX Solutions logo" className="h-11 w-auto" />
             <div>
               <div className="font-semibold text-base">VISTARX SOLUTIONS PVT. LTD.</div>
               <div className="text-[10px] text-[color:var(--gold)] font-semibold tracking-[0.25em] uppercase">Voice of People</div>
@@ -767,10 +768,11 @@ function AIAssistant() {
     <>
       <button
         onClick={() => setOpen(!open)}
-        aria-label="Open assistant"
+        aria-label={open ? "Close assistant" : "Open assistant"}
+        aria-expanded={open}
         className="tap fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-foreground text-[color:var(--primary-foreground)] shadow-[var(--shadow-luxury)] flex items-center justify-center hover:scale-105 transition-transform border border-[color:var(--gold)]/40"
       >
-        {open ? <X size={22} /> : <Bot size={24} strokeWidth={1.6} />}
+        {open ? <X size={22} aria-hidden="true" /> : <Bot size={24} strokeWidth={1.6} aria-hidden="true" />}
       </button>
       {open && (
         <div className="fixed bottom-24 right-5 z-40 w-[340px] max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-[var(--shadow-luxury)] border border-[color:var(--border)] overflow-hidden animate-fade-up">
