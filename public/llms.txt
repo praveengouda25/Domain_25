@@ -1,0 +1,9 @@
+# VISTARX Solutions
+
+> Premium political consulting, campaign strategy, and marketing agency empowering leaders across India.
+
+VISTARX Solutions Pvt. Ltd. is a Bengaluru-based firm offering political consulting, election campaign strategy, digital branding, voter engagement, and community outreach.
+
+## Pages
+
+- [Home](/): About VISTARX, services, vision, impact, and contact information.
