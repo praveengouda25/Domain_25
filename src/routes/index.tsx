@@ -276,7 +276,7 @@ function Typewriter({ text: full, className = "" }: { text: string; className?: 
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-12 sm:pb-14 lg:pt-16 lg:pb-20 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
         <div className="animate-fade-up text-center lg:text-left">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-[11px] font-semibold text-foreground/80 uppercase tracking-[0.2em]">
             <Sparkles size={12} className="text-[color:var(--gold)]" /> Voice of People
