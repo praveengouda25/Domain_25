@@ -318,7 +318,7 @@ function Hero() {
 /* ---------- About ---------- */
 function About() {
   return (
-    <section id="about" className="py-14 sm:py-20 relative">
+    <section id="about" className="py-10 sm:py-14 relative">
       <div className="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div>
           <Eyebrow>Who We Are</Eyebrow>
@@ -409,14 +409,14 @@ function Services() {
     { icon: HeartHandshake,t: "Community & Social Impact",       d: "Civic awareness, youth empowerment, education outreach, sustainability and volunteer programs with measurable impact." },
   ];
   return (
-    <section id="services" className="py-14 sm:py-20 relative" style={{ background: "linear-gradient(180deg,#F5F4F0 0%, #FAFAF8 100%)" }}>
+    <section id="services" className="py-10 sm:py-14 relative" style={{ background: "linear-gradient(180deg,#F5F4F0 0%, #FAFAF8 100%)" }}>
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>What We Do</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Premium services, end-to-end.</h2>
           <p className="mt-3 text-muted-foreground">A complete suite of consulting, marketing and engagement — delivered with discipline.</p>
         </div>
-        <div className="mt-10 sm:mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {items.map(({ icon: Icon, t, d }) => (
             <div key={t} className="group p-6 sm:p-7 rounded-2xl bg-white/80 backdrop-blur border border-[color:var(--border)] hover:border-[color:var(--gold)] hover:shadow-[var(--shadow-luxury)] hover:-translate-y-1 transition-all duration-500">
               <div className="w-11 h-11 rounded-xl border border-[color:var(--gold)]/50 flex items-center justify-center text-[color:var(--gold)] group-hover:scale-110 transition">
@@ -454,13 +454,13 @@ function Services() {
 /* ---------- Vision & Mission (light) ---------- */
 function VisionMission() {
   return (
-    <section id="vision" className="py-14 sm:py-20">
+    <section id="vision" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>Purpose</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Vision & Mission</h2>
         </div>
-        <div className="mt-10 sm:mt-12 grid md:grid-cols-2 gap-4 sm:gap-5 max-w-5xl mx-auto">
+        <div className="mt-8 sm:mt-10 grid md:grid-cols-2 gap-4 sm:gap-5 max-w-5xl mx-auto">
           <div className="p-7 sm:p-9 rounded-3xl bg-white/80 backdrop-blur border border-[color:var(--gold)]/40 shadow-[var(--shadow-luxury)] relative overflow-hidden">
             <div aria-hidden className="absolute -top-16 -right-16 w-48 h-48 rounded-full" style={{ background: "radial-gradient(circle, rgba(214,184,122,0.35) 0%, transparent 70%)" }} />
             <Target size={30} className="text-[color:var(--gold)]" strokeWidth={1.6} />
@@ -522,13 +522,13 @@ function Counter({ target, suffix = "+", label }: { target: number; suffix?: str
 
 function Impact() {
   return (
-    <section className="py-14 sm:py-20 relative">
+    <section className="py-10 sm:py-14 relative">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>By the Numbers</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Our Impact</h2>
         </div>
-        <div className="mt-10 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto">
+        <div className="mt-8 sm:mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto">
           <Counter target={10000}   label="Community Members" />
           <Counter target={5000000} label="Campaign Reach" />
           <Counter target={120}     label="Business Clients" />
@@ -550,13 +550,13 @@ function WhyUs() {
     "Strict confidentiality and ethical standards",
   ];
   return (
-    <section id="why" className="py-14 sm:py-20">
+    <section id="why" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>Why VISTARX</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Built for outcomes that endure.</h2>
         </div>
-        <div className="mt-10 sm:mt-12 grid md:grid-cols-2 gap-3 sm:gap-4 max-w-4xl mx-auto">
+        <div className="mt-8 sm:mt-10 grid md:grid-cols-2 gap-3 sm:gap-4 max-w-4xl mx-auto">
           {points.map(p => (
             <div key={p} className="flex items-start gap-3 p-5 sm:p-6 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur hover:border-[color:var(--gold)] hover:shadow-[var(--shadow-luxury)] transition-all duration-500">
               <CheckCircle2 className="text-[color:var(--gold)] shrink-0 mt-0.5" strokeWidth={1.6} />
@@ -639,7 +639,7 @@ function JoinUs() {
   }
 
   return (
-    <section id="join" className="py-14 sm:py-20">
+    <section id="join" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
         <div>
           <Eyebrow>Get Involved</Eyebrow>
@@ -714,14 +714,14 @@ function Contact() {
   const address = "#80, Yarandanahalli, Near TuguTec Gate, Bommasandra Industrial Layout, Electronic City, Bengaluru, Karnataka – 560099";
   const mapsQuery = encodeURIComponent(address);
   return (
-    <section id="contact" className="py-14 sm:py-20">
+    <section id="contact" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <img src={LOGO} alt="VISTARX Solutions logo" className="h-12 sm:h-16 w-auto mx-auto mb-4" />
           <Eyebrow>Contact</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Let's begin a conversation.</h2>
         </div>
-        <div className="mt-10 sm:mt-12 grid sm:grid-cols-3 gap-3 sm:gap-5 max-w-4xl mx-auto">
+        <div className="mt-8 sm:mt-10 grid sm:grid-cols-3 gap-3 sm:gap-5 max-w-4xl mx-auto">
           {[
             { icon: Phone, t: "Call",  d: PHONE,        href: `tel:${PHONE_TEL}`, label: `Call ${PHONE}` },
             { icon: Mail,  t: "Email", d: PUBLIC_EMAIL, href: `mailto:${PUBLIC_EMAIL}`, label: `Email ${PUBLIC_EMAIL}` },
