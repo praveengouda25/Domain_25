@@ -90,6 +90,8 @@ function AnimatedBackground() {
       <div className="mesh mesh-gold" />
       <div className="mesh mesh-ivory" />
       <div className="mesh mesh-grey" />
+      <div className="mesh mesh-saffron" />
+      <div className="mesh mesh-green" />
       {particles.map((p, i) => (
         <span key={i} className="particle"
           style={{ left: p.left, top: p.top, width: p.size, height: p.size, animationDelay: p.delay, animationDuration: p.duration }} />
