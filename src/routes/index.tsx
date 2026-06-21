@@ -158,44 +158,90 @@ function Nav() {
   );
 }
 
-/* ---------- Ashoka Chakra — premium gold, clean 24-spoke wheel ---------- */
+/* ---------- Ashoka Chakra — premium futuristic, multi-ring + tri-color glow ---------- */
 function AshokaChakra() {
   const spokes = Array.from({ length: 24 });
+  const outerSpokes = Array.from({ length: 48 });
+  const ticks = Array.from({ length: 72 });
   return (
-    <svg viewBox="0 0 200 200" width="100%" height="100%" className="chakra-spin" aria-hidden>
-      <defs>
-        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#E6CC8F" />
-          <stop offset="50%" stopColor="#C8A96B" />
-          <stop offset="100%" stopColor="#9F8048" />
-        </linearGradient>
-      </defs>
+    <div className="relative w-full h-full">
+      {/* Tri-color glow halos (saffron / ivory / green) */}
+      <div aria-hidden className="absolute inset-0 rounded-full chakra-glow"
+           style={{ background: "radial-gradient(circle, rgba(255,153,51,0.28) 0%, transparent 55%)" }} />
+      <div aria-hidden className="absolute inset-[8%] rounded-full chakra-glow"
+           style={{ background: "radial-gradient(circle, rgba(255,255,255,0.55) 0%, transparent 60%)", animationDelay: "-2s" }} />
+      <div aria-hidden className="absolute inset-[4%] rounded-full chakra-glow"
+           style={{ background: "radial-gradient(circle, rgba(19,136,8,0.22) 0%, transparent 60%)", animationDelay: "-3.5s" }} />
 
-      {/* Outer rim (single clean ring) */}
-      <circle cx="100" cy="100" r="92" fill="none" stroke="url(#goldGrad)" strokeWidth="2.5" />
-      <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldGrad)" strokeWidth="0.6" opacity="0.4" />
+      {/* Outer-most thin tick ring — futuristic HUD feel */}
+      <svg viewBox="0 0 200 200" className="absolute inset-0 chakra-spin-slow" aria-hidden>
+        <circle cx="100" cy="100" r="99" fill="none" stroke="rgba(200,169,107,0.35)" strokeWidth="0.4" />
+        {ticks.map((_, i) => {
+          const a = (i * 360) / 72;
+          const long = i % 6 === 0;
+          return (
+            <line key={i} x1="100" y1={long ? 92 : 95} x2="100" y2="99"
+              stroke="rgba(200,169,107,0.8)" strokeWidth={long ? 1.2 : 0.6}
+              transform={`rotate(${a} 100 100)`} strokeLinecap="round" />
+          );
+        })}
+      </svg>
 
-      {/* Inner hub */}
-      <circle cx="100" cy="100" r="12" fill="none" stroke="url(#goldGrad)" strokeWidth="1.8" />
-      <circle cx="100" cy="100" r="4"  fill="url(#goldGrad)" />
+      {/* Counter-rotating fine ring with 48 micro-spokes */}
+      <svg viewBox="0 0 200 200" className="absolute inset-[6%] chakra-spin-rev" aria-hidden>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,153,51,0.35)" strokeWidth="0.6" />
+        {outerSpokes.map((_, i) => {
+          const a = (i * 360) / 48;
+          return (
+            <line key={i} x1="100" y1="6" x2="100" y2="14"
+              stroke="rgba(200,169,107,0.55)" strokeWidth="0.8"
+              transform={`rotate(${a} 100 100)`} strokeLinecap="round" />
+          );
+        })}
+      </svg>
 
-      {/* 24 clean spokes from hub to rim */}
-      {spokes.map((_, i) => {
-        const angle = (i * 360) / 24;
-        return (
-          <line
-            key={i}
-            x1="100" y1="12" x2="100" y2="88"
-            stroke="url(#goldGrad)"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            transform={`rotate(${angle} 100 100)`}
-          />
-        );
-      })}
-    </svg>
+      {/* Dashed accent ring — fast */}
+      <svg viewBox="0 0 200 200" className="absolute inset-[12%] chakra-spin-fast" aria-hidden>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(19,136,8,0.45)"
+          strokeWidth="0.8" strokeDasharray="2 6" />
+      </svg>
+
+      {/* Main Chakra — 24-spoke gold wheel */}
+      <svg viewBox="0 0 200 200" className="absolute inset-[10%] chakra-spin drop-shadow-[0_8px_24px_rgba(200,169,107,0.35)]" aria-hidden>
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F0DCA8" />
+            <stop offset="50%" stopColor="#C8A96B" />
+            <stop offset="100%" stopColor="#9F8048" />
+          </linearGradient>
+          <radialGradient id="hubGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFF4D6" />
+            <stop offset="100%" stopColor="#C8A96B" />
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#goldGrad)" strokeWidth="3" />
+        <circle cx="100" cy="100" r="86" fill="none" stroke="url(#goldGrad)" strokeWidth="0.6" opacity="0.5" />
+        <circle cx="100" cy="100" r="14" fill="none" stroke="url(#goldGrad)" strokeWidth="2" />
+        <circle cx="100" cy="100" r="5" fill="url(#hubGrad)" />
+        {spokes.map((_, i) => {
+          const a = (i * 360) / 24;
+          return (
+            <line key={i} x1="100" y1="14" x2="100" y2="86"
+              stroke="url(#goldGrad)" strokeWidth="1.6" strokeLinecap="round"
+              transform={`rotate(${a} 100 100)`} />
+          );
+        })}
+      </svg>
+
+      {/* Orbit particles — saffron, white, green */}
+      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "46%", animationDuration: "14s", background: "#FF9933", boxShadow: "0 0 12px #FF9933" }} />
+      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "52%", animationDuration: "22s", animationDirection: "reverse", background: "#FFFFFF", boxShadow: "0 0 14px rgba(255,255,255,0.9)" }} />
+      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "40%", animationDuration: "10s", background: "#138808", boxShadow: "0 0 10px #138808" }} />
+      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "48%", animationDuration: "18s", animationDelay: "-4s", background: "#C8A96B", boxShadow: "0 0 12px #C8A96B" }} />
+    </div>
   );
 }
+
 
 /* ---------- Typewriter (single sentence, loops) ---------- */
 function Typewriter({ text: full, className = "" }: { text: string; className?: string }) {
