@@ -46,7 +46,7 @@ export const Route = createFileRoute("/")({
    First submission triggers a one-time activation email from FormSubmit
    to the inbox below — click the confirm link once and the endpoint
    is live forever. */
-const NOTIFY_EMAIL  = "praveengoudru25@gmail.com";
+const NOTIFY_EMAIL  = "vistarxsolutions@gmail.com";
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${NOTIFY_EMAIL}`;
 
 const PUBLIC_EMAIL  = "vistarxsolutions@gmail.com";
@@ -167,15 +167,13 @@ function AshokaChakra() {
   const ticks = Array.from({ length: 72 });
   return (
     <div className="relative w-full h-full">
-      {/* Tri-color glow halos (saffron / ivory / green) */}
+      {/* Soft gold glow halo (single tone) */}
       <div aria-hidden className="absolute inset-0 rounded-full chakra-glow"
-           style={{ background: "radial-gradient(circle, rgba(255,153,51,0.28) 0%, transparent 55%)" }} />
+           style={{ background: "radial-gradient(circle, rgba(200,169,107,0.32) 0%, transparent 60%)" }} />
       <div aria-hidden className="absolute inset-[8%] rounded-full chakra-glow"
-           style={{ background: "radial-gradient(circle, rgba(255,255,255,0.55) 0%, transparent 60%)", animationDelay: "-2s" }} />
-      <div aria-hidden className="absolute inset-[4%] rounded-full chakra-glow"
-           style={{ background: "radial-gradient(circle, rgba(19,136,8,0.22) 0%, transparent 60%)", animationDelay: "-3.5s" }} />
+           style={{ background: "radial-gradient(circle, rgba(255,255,255,0.6) 0%, transparent 65%)", animationDelay: "-2s" }} />
 
-      {/* Outer-most thin tick ring — futuristic HUD feel */}
+      {/* Outer-most thin tick ring — gold HUD */}
       <svg viewBox="0 0 200 200" className="absolute inset-0 chakra-spin-slow" aria-hidden>
         <circle cx="100" cy="100" r="99" fill="none" stroke="rgba(200,169,107,0.35)" strokeWidth="0.4" />
         {ticks.map((_, i) => {
@@ -189,9 +187,9 @@ function AshokaChakra() {
         })}
       </svg>
 
-      {/* Counter-rotating fine ring with 48 micro-spokes */}
+      {/* Counter-rotating fine ring with 48 micro-spokes — gold */}
       <svg viewBox="0 0 200 200" className="absolute inset-[6%] chakra-spin-rev" aria-hidden>
-        <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,153,51,0.35)" strokeWidth="0.6" />
+        <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(200,169,107,0.4)" strokeWidth="0.6" />
         {outerSpokes.map((_, i) => {
           const a = (i * 360) / 48;
           return (
@@ -202,9 +200,9 @@ function AshokaChakra() {
         })}
       </svg>
 
-      {/* Dashed accent ring — fast */}
+      {/* Dashed accent ring — ivory */}
       <svg viewBox="0 0 200 200" className="absolute inset-[12%] chakra-spin-fast" aria-hidden>
-        <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(19,136,8,0.45)"
+        <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(255,255,255,0.55)"
           strokeWidth="0.8" strokeDasharray="2 6" />
       </svg>
 
@@ -235,11 +233,9 @@ function AshokaChakra() {
         })}
       </svg>
 
-      {/* Orbit particles — saffron, white, green */}
-      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "46%", animationDuration: "14s", background: "#FF9933", boxShadow: "0 0 12px #FF9933" }} />
+      {/* Orbit particles — gold + ivory only */}
+      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "46%", animationDuration: "14s", background: "#C8A96B", boxShadow: "0 0 12px #C8A96B" }} />
       <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "52%", animationDuration: "22s", animationDirection: "reverse", background: "#FFFFFF", boxShadow: "0 0 14px rgba(255,255,255,0.9)" }} />
-      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "40%", animationDuration: "10s", background: "#138808", boxShadow: "0 0 10px #138808" }} />
-      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "48%", animationDuration: "18s", animationDelay: "-4s", background: "#C8A96B", boxShadow: "0 0 12px #C8A96B" }} />
     </div>
   );
 }
@@ -719,7 +715,7 @@ function Contact() {
     <section id="contact" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
-          <img src={LOGO} alt="VISTARX Solutions logo" className="h-12 sm:h-16 w-auto mx-auto mb-4" />
+          <img src={LOGO} alt="VISTARX Solutions logo" className="h-24 sm:h-32 w-auto mx-auto mb-5 drop-shadow-[0_4px_16px_rgba(200,169,107,0.35)]" />
           <Eyebrow>Contact</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Let's begin a conversation.</h2>
         </div>
