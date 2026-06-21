@@ -713,7 +713,7 @@ function Field({ label, name, type = "text", required, className = "", maxLength
 
 /* ---------- Contact ---------- */
 function Contact() {
-  const address = "#80, Yarandanahalli, Near TuguTec Gate, Bommasandra Industrial Layout, Electronic City, Bengaluru, Karnataka – 560099";
+  const address = "VISTARX Solution Private Limited\nGSTN: 29AAMCV2786K1ZF\n#80, Yarandanahalli, Bommasandra Industrial Area, EC City Bengaluru-560105";
   const mapsQuery = encodeURIComponent(address);
   return (
     <section id="contact" className="py-10 sm:py-14">
@@ -745,7 +745,7 @@ function Contact() {
               <MapPin className="text-[color:var(--gold)] shrink-0 mt-1" strokeWidth={1.6} />
               <div>
                 <div className="font-semibold text-foreground">Head Office</div>
-                <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{address}</p>
+                <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed whitespace-pre-line">{address}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <a href={`tel:${PHONE_TEL}`} className="tap inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground text-[color:var(--primary-foreground)] text-sm font-medium">
                     <Phone size={14} /> Call
@@ -804,7 +804,7 @@ function Footer() {
           <ul className="space-y-2 text-sm text-foreground/75">
             <li><a href={`tel:${PHONE_TEL}`} className="hover:text-foreground transition">{PHONE}</a></li>
             <li><a href={`mailto:${PUBLIC_EMAIL}`} className="hover:text-foreground transition break-all">{PUBLIC_EMAIL}</a></li>
-            <li className="text-muted-foreground text-xs mt-2 leading-relaxed">Electronic City, Bengaluru – 560099</li>
+            <li className="text-muted-foreground text-xs mt-2 leading-relaxed">#80, Yarandanahalli, Bommasandra Industrial Area, EC City Bengaluru-560105</li>
           </ul>
         </div>
       </div>
