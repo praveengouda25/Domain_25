@@ -90,6 +90,8 @@ function AnimatedBackground() {
       <div className="mesh mesh-gold" />
       <div className="mesh mesh-ivory" />
       <div className="mesh mesh-grey" />
+      <div className="mesh mesh-saffron" />
+      <div className="mesh mesh-green" />
       {particles.map((p, i) => (
         <span key={i} className="particle"
           style={{ left: p.left, top: p.top, width: p.size, height: p.size, animationDelay: p.delay, animationDuration: p.duration }} />
@@ -158,44 +160,90 @@ function Nav() {
   );
 }
 
-/* ---------- Ashoka Chakra — premium gold, clean 24-spoke wheel ---------- */
+/* ---------- Ashoka Chakra — premium futuristic, multi-ring + tri-color glow ---------- */
 function AshokaChakra() {
   const spokes = Array.from({ length: 24 });
+  const outerSpokes = Array.from({ length: 48 });
+  const ticks = Array.from({ length: 72 });
   return (
-    <svg viewBox="0 0 200 200" width="100%" height="100%" className="chakra-spin" aria-hidden>
-      <defs>
-        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#E6CC8F" />
-          <stop offset="50%" stopColor="#C8A96B" />
-          <stop offset="100%" stopColor="#9F8048" />
-        </linearGradient>
-      </defs>
+    <div className="relative w-full h-full">
+      {/* Tri-color glow halos (saffron / ivory / green) */}
+      <div aria-hidden className="absolute inset-0 rounded-full chakra-glow"
+           style={{ background: "radial-gradient(circle, rgba(255,153,51,0.28) 0%, transparent 55%)" }} />
+      <div aria-hidden className="absolute inset-[8%] rounded-full chakra-glow"
+           style={{ background: "radial-gradient(circle, rgba(255,255,255,0.55) 0%, transparent 60%)", animationDelay: "-2s" }} />
+      <div aria-hidden className="absolute inset-[4%] rounded-full chakra-glow"
+           style={{ background: "radial-gradient(circle, rgba(19,136,8,0.22) 0%, transparent 60%)", animationDelay: "-3.5s" }} />
 
-      {/* Outer rim (single clean ring) */}
-      <circle cx="100" cy="100" r="92" fill="none" stroke="url(#goldGrad)" strokeWidth="2.5" />
-      <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldGrad)" strokeWidth="0.6" opacity="0.4" />
+      {/* Outer-most thin tick ring — futuristic HUD feel */}
+      <svg viewBox="0 0 200 200" className="absolute inset-0 chakra-spin-slow" aria-hidden>
+        <circle cx="100" cy="100" r="99" fill="none" stroke="rgba(200,169,107,0.35)" strokeWidth="0.4" />
+        {ticks.map((_, i) => {
+          const a = (i * 360) / 72;
+          const long = i % 6 === 0;
+          return (
+            <line key={i} x1="100" y1={long ? 92 : 95} x2="100" y2="99"
+              stroke="rgba(200,169,107,0.8)" strokeWidth={long ? 1.2 : 0.6}
+              transform={`rotate(${a} 100 100)`} strokeLinecap="round" />
+          );
+        })}
+      </svg>
 
-      {/* Inner hub */}
-      <circle cx="100" cy="100" r="12" fill="none" stroke="url(#goldGrad)" strokeWidth="1.8" />
-      <circle cx="100" cy="100" r="4"  fill="url(#goldGrad)" />
+      {/* Counter-rotating fine ring with 48 micro-spokes */}
+      <svg viewBox="0 0 200 200" className="absolute inset-[6%] chakra-spin-rev" aria-hidden>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,153,51,0.35)" strokeWidth="0.6" />
+        {outerSpokes.map((_, i) => {
+          const a = (i * 360) / 48;
+          return (
+            <line key={i} x1="100" y1="6" x2="100" y2="14"
+              stroke="rgba(200,169,107,0.55)" strokeWidth="0.8"
+              transform={`rotate(${a} 100 100)`} strokeLinecap="round" />
+          );
+        })}
+      </svg>
 
-      {/* 24 clean spokes from hub to rim */}
-      {spokes.map((_, i) => {
-        const angle = (i * 360) / 24;
-        return (
-          <line
-            key={i}
-            x1="100" y1="12" x2="100" y2="88"
-            stroke="url(#goldGrad)"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            transform={`rotate(${angle} 100 100)`}
-          />
-        );
-      })}
-    </svg>
+      {/* Dashed accent ring — fast */}
+      <svg viewBox="0 0 200 200" className="absolute inset-[12%] chakra-spin-fast" aria-hidden>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(19,136,8,0.45)"
+          strokeWidth="0.8" strokeDasharray="2 6" />
+      </svg>
+
+      {/* Main Chakra — 24-spoke gold wheel */}
+      <svg viewBox="0 0 200 200" className="absolute inset-[10%] chakra-spin drop-shadow-[0_8px_24px_rgba(200,169,107,0.35)]" aria-hidden>
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F0DCA8" />
+            <stop offset="50%" stopColor="#C8A96B" />
+            <stop offset="100%" stopColor="#9F8048" />
+          </linearGradient>
+          <radialGradient id="hubGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFF4D6" />
+            <stop offset="100%" stopColor="#C8A96B" />
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#goldGrad)" strokeWidth="3" />
+        <circle cx="100" cy="100" r="86" fill="none" stroke="url(#goldGrad)" strokeWidth="0.6" opacity="0.5" />
+        <circle cx="100" cy="100" r="14" fill="none" stroke="url(#goldGrad)" strokeWidth="2" />
+        <circle cx="100" cy="100" r="5" fill="url(#hubGrad)" />
+        {spokes.map((_, i) => {
+          const a = (i * 360) / 24;
+          return (
+            <line key={i} x1="100" y1="14" x2="100" y2="86"
+              stroke="url(#goldGrad)" strokeWidth="1.6" strokeLinecap="round"
+              transform={`rotate(${a} 100 100)`} />
+          );
+        })}
+      </svg>
+
+      {/* Orbit particles — saffron, white, green */}
+      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "46%", animationDuration: "14s", background: "#FF9933", boxShadow: "0 0 12px #FF9933" }} />
+      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "52%", animationDuration: "22s", animationDirection: "reverse", background: "#FFFFFF", boxShadow: "0 0 14px rgba(255,255,255,0.9)" }} />
+      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "40%", animationDuration: "10s", background: "#138808", boxShadow: "0 0 10px #138808" }} />
+      <span aria-hidden className="orbit-dot" style={{ ["--orbit-r" as any]: "48%", animationDuration: "18s", animationDelay: "-4s", background: "#C8A96B", boxShadow: "0 0 12px #C8A96B" }} />
+    </div>
   );
 }
+
 
 /* ---------- Typewriter (single sentence, loops) ---------- */
 function Typewriter({ text: full, className = "" }: { text: string; className?: string }) {
@@ -228,7 +276,7 @@ function Typewriter({ text: full, className = "" }: { text: string; className?: 
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-12 sm:pb-14 lg:pt-16 lg:pb-20 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
         <div className="animate-fade-up text-center lg:text-left">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-[11px] font-semibold text-foreground/80 uppercase tracking-[0.2em]">
             <Sparkles size={12} className="text-[color:var(--gold)]" /> Voice of People
@@ -272,7 +320,7 @@ function Hero() {
 /* ---------- About ---------- */
 function About() {
   return (
-    <section id="about" className="py-14 sm:py-20 relative">
+    <section id="about" className="py-10 sm:py-14 relative">
       <div className="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div>
           <Eyebrow>Who We Are</Eyebrow>
@@ -363,14 +411,14 @@ function Services() {
     { icon: HeartHandshake,t: "Community & Social Impact",       d: "Civic awareness, youth empowerment, education outreach, sustainability and volunteer programs with measurable impact." },
   ];
   return (
-    <section id="services" className="py-14 sm:py-20 relative" style={{ background: "linear-gradient(180deg,#F5F4F0 0%, #FAFAF8 100%)" }}>
+    <section id="services" className="py-10 sm:py-14 relative" style={{ background: "linear-gradient(180deg,#F5F4F0 0%, #FAFAF8 100%)" }}>
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>What We Do</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Premium services, end-to-end.</h2>
           <p className="mt-3 text-muted-foreground">A complete suite of consulting, marketing and engagement — delivered with discipline.</p>
         </div>
-        <div className="mt-10 sm:mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {items.map(({ icon: Icon, t, d }) => (
             <div key={t} className="group p-6 sm:p-7 rounded-2xl bg-white/80 backdrop-blur border border-[color:var(--border)] hover:border-[color:var(--gold)] hover:shadow-[var(--shadow-luxury)] hover:-translate-y-1 transition-all duration-500">
               <div className="w-11 h-11 rounded-xl border border-[color:var(--gold)]/50 flex items-center justify-center text-[color:var(--gold)] group-hover:scale-110 transition">
@@ -408,13 +456,13 @@ function Services() {
 /* ---------- Vision & Mission (light) ---------- */
 function VisionMission() {
   return (
-    <section id="vision" className="py-14 sm:py-20">
+    <section id="vision" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>Purpose</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Vision & Mission</h2>
         </div>
-        <div className="mt-10 sm:mt-12 grid md:grid-cols-2 gap-4 sm:gap-5 max-w-5xl mx-auto">
+        <div className="mt-8 sm:mt-10 grid md:grid-cols-2 gap-4 sm:gap-5 max-w-5xl mx-auto">
           <div className="p-7 sm:p-9 rounded-3xl bg-white/80 backdrop-blur border border-[color:var(--gold)]/40 shadow-[var(--shadow-luxury)] relative overflow-hidden">
             <div aria-hidden className="absolute -top-16 -right-16 w-48 h-48 rounded-full" style={{ background: "radial-gradient(circle, rgba(214,184,122,0.35) 0%, transparent 70%)" }} />
             <Target size={30} className="text-[color:var(--gold)]" strokeWidth={1.6} />
@@ -476,13 +524,13 @@ function Counter({ target, suffix = "+", label }: { target: number; suffix?: str
 
 function Impact() {
   return (
-    <section className="py-14 sm:py-20 relative">
+    <section className="py-10 sm:py-14 relative">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>By the Numbers</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Our Impact</h2>
         </div>
-        <div className="mt-10 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto">
+        <div className="mt-8 sm:mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto">
           <Counter target={10000}   label="Community Members" />
           <Counter target={5000000} label="Campaign Reach" />
           <Counter target={120}     label="Business Clients" />
@@ -504,13 +552,13 @@ function WhyUs() {
     "Strict confidentiality and ethical standards",
   ];
   return (
-    <section id="why" className="py-14 sm:py-20">
+    <section id="why" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <Eyebrow>Why VISTARX</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Built for outcomes that endure.</h2>
         </div>
-        <div className="mt-10 sm:mt-12 grid md:grid-cols-2 gap-3 sm:gap-4 max-w-4xl mx-auto">
+        <div className="mt-8 sm:mt-10 grid md:grid-cols-2 gap-3 sm:gap-4 max-w-4xl mx-auto">
           {points.map(p => (
             <div key={p} className="flex items-start gap-3 p-5 sm:p-6 rounded-2xl border border-[color:var(--border)] bg-white/60 backdrop-blur hover:border-[color:var(--gold)] hover:shadow-[var(--shadow-luxury)] transition-all duration-500">
               <CheckCircle2 className="text-[color:var(--gold)] shrink-0 mt-0.5" strokeWidth={1.6} />
@@ -593,7 +641,7 @@ function JoinUs() {
   }
 
   return (
-    <section id="join" className="py-14 sm:py-20">
+    <section id="join" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
         <div>
           <Eyebrow>Get Involved</Eyebrow>
@@ -668,14 +716,14 @@ function Contact() {
   const address = "#80, Yarandanahalli, Near TuguTec Gate, Bommasandra Industrial Layout, Electronic City, Bengaluru, Karnataka – 560099";
   const mapsQuery = encodeURIComponent(address);
   return (
-    <section id="contact" className="py-14 sm:py-20">
+    <section id="contact" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <img src={LOGO} alt="VISTARX Solutions logo" className="h-12 sm:h-16 w-auto mx-auto mb-4" />
           <Eyebrow>Contact</Eyebrow>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">Let's begin a conversation.</h2>
         </div>
-        <div className="mt-10 sm:mt-12 grid sm:grid-cols-3 gap-3 sm:gap-5 max-w-4xl mx-auto">
+        <div className="mt-8 sm:mt-10 grid sm:grid-cols-3 gap-3 sm:gap-5 max-w-4xl mx-auto">
           {[
             { icon: Phone, t: "Call",  d: PHONE,        href: `tel:${PHONE_TEL}`, label: `Call ${PHONE}` },
             { icon: Mail,  t: "Email", d: PUBLIC_EMAIL, href: `mailto:${PUBLIC_EMAIL}`, label: `Email ${PUBLIC_EMAIL}` },
